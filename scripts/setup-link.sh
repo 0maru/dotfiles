@@ -37,8 +37,14 @@ fi
 git config --file "$HOME/.gitconfig" --replace-all \
   'includeIf.onbranch:agent/**.path' "$XDG_CONFIG_HOME/git/conf.d/agent.conf"
 
-# pnpm は既存ディレクトリを残して rc だけ管理する
+# pnpm 10 は rc、11 以降は config.yaml からストア設定を読む。
 ln -sfv "$REPO_DIR/config/pnpm/rc" "$XDG_CONFIG_HOME/pnpm/rc"
+# config.yaml には個別設定も書き込まれるので、初回だけ初期値を配置する。
+pnpm_config="$XDG_CONFIG_HOME/pnpm/config.yaml"
+if [ ! -e "$pnpm_config" ] && [ ! -L "$pnpm_config" ]; then
+  cp -nv "$REPO_DIR/config/pnpm/config.yaml" "$pnpm_config"
+fi
+
 # シンボリックリンクを貼ったファイルからXDG_CONFIG_HOME 以外に配置しているファイルにもシンボリックリンクを貼る
 ln -sfv "$XDG_CONFIG_HOME/zsh/.zshenv" "$HOME/.zshenv"
 
