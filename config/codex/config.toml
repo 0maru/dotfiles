@@ -4,7 +4,7 @@ approvals_reviewer = "auto_review"
 model_reasoning_summary = "none"
 personality = "pragmatic"
 approval_policy = "on-request"
-default_permissions = "workspace-dev"
+sandbox_mode = "workspace-write"
 allow_login_shell = false
 
 # エージェントのコミットにはブランチ名に関係なく署名しない
@@ -16,28 +16,8 @@ GIT_CONFIG_VALUE_0 = "false"
 [tools]
 web_search = true
 
-[permissions.workspace-dev]
-extends = ":workspace"
-
-[permissions.workspace-dev.filesystem]
-":tmpdir" = "read"
-":slash_tmp" = "read"
-"~/.clasprc.json" = "write"
-"~/.docker" = "write"
-"~/.cache/uv" = "write"
-"~/.npm" = "write"
-"~/Library/pnpm" = "write"
-"~/.local/share/pnpm/store" = "write"
-"~/.local/state/pnpm" = "write"
-"~/.bun/install/cache" = "write"
-"~/Library/Caches/pip" = "write"
-"~/Library/Caches/go-build" = "write"
-"~/go/pkg" = "write"
-"~/.cargo/registry" = "write"
-"~/.cargo/git" = "write"
-
-[permissions.workspace-dev.network]
-enabled = true
+[sandbox_workspace_write]
+network_access = true
 
 [agents]
 max_threads = 6
