@@ -1,7 +1,10 @@
 approval_policy = "on-request"
 web_search = "cached"
-default_permissions = ":workspace"
+sandbox_mode = "workspace-write"
 personality = "pragmatic"
+
+[sandbox_workspace_write]
+network_access = true
 
 [features]
 hooks = true
