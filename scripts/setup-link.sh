@@ -53,6 +53,25 @@ ln -sfv "$XDG_CONFIG_HOME/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 ln -sfv "$XDG_CONFIG_HOME/claude/settings.json" "$HOME/.claude/settings.json"
 ln -sfv "$XDG_CONFIG_HOME/claude/statusline.ts" "$HOME/.claude/statusline.ts"
 
+claude_hooks_src="$XDG_CONFIG_HOME/claude/hooks"
+claude_hooks_dest="$HOME/.claude/hooks"
+if [ -d "$claude_hooks_dest" ] && [ ! -L "$claude_hooks_dest" ]; then
+  # 既存ディレクトリではローカルの hook と共存できるよう個別にリンクする。
+  for hook in "$claude_hooks_src"/*; do
+    target="$claude_hooks_dest/${hook##*/}"
+    if [ -e "$target" ] && [ ! -L "$target" ]; then
+      echo "ERROR: 同名の hook がすでに存在します: $target" >&2
+      exit 1
+    fi
+    ln -sfnv "$hook" "$target"
+  done
+elif [ -L "$claude_hooks_dest" ] || [ ! -e "$claude_hooks_dest" ]; then
+  ln -sfnv "$claude_hooks_src" "$claude_hooks_dest"
+else
+  echo "ERROR: ディレクトリではありません: $claude_hooks_dest" >&2
+  exit 1
+fi
+
 # Codex
 codex_config_src="$XDG_CONFIG_HOME/codex/config.toml"
 codex_config_dest="$HOME/.codex/config.toml"
