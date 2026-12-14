@@ -118,12 +118,7 @@
         "hooks": [
           {
             "type": "command",
-<<<<<<< HEAD
             "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
-||||||| c1b6da3
-=======
-            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
->>>>>>> 6d733e27798b0ae36dd239b130fc556a5b197fa6
             "timeout": 5
           }
         ]
