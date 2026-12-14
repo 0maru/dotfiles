@@ -5,8 +5,9 @@ approvals_reviewer = "auto_review"
 model_reasoning_summary = "none"
 personality = "pragmatic"
 approval_policy = "on-request"
-sandbox_mode = "workspace-write"
+default_permissions = ":workspace"
 allow_login_shell = false
+service_tier = "fast"
 
 # エージェントのコミットにはブランチ名に関係なく署名しない
 [shell_environment_policy.set]
@@ -16,9 +17,6 @@ GIT_CONFIG_VALUE_0 = "false"
 
 [tools]
 web_search = true
-
-[sandbox_workspace_write]
-network_access = true
 
 [agents]
 max_threads = 6
@@ -35,13 +33,6 @@ status_line = [
 ]
 animations = true
 notifications = true
-
-
-[features]
-hooks = true
-multi_agent = true
-goals = true
-memories = false
 
 [features.network_proxy]
 enabled = true
