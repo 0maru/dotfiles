@@ -80,3 +80,14 @@ for codex_subdir in rules; do
   fi
   ln -sfn "$XDG_CONFIG_HOME/codex/$codex_subdir" "$target"
 done
+
+# codex-plugin-cc（Claude Code の Codex プラグイン）専用の CODEX_HOME。
+# プラグインの task スレッドを ~/.codex から分け、Codex デスクトップアプリのサイドメニューに出さない。
+# 認証と設定は ~/.codex を共有する（auth.json は Codex がリンク先を更新するので、ログインは1つのまま）。
+# Claude Code の PreToolUse hook（codex-plugin-home.mjs）が claude-plugin.env を companion に渡す。
+codex_plugin_home="$HOME/.codex-cc"
+mkdir -p "$codex_plugin_home"
+for codex_shared in auth.json config.toml AGENTS.md hooks.json rules skills; do
+  ln -sfn "$HOME/.codex/$codex_shared" "$codex_plugin_home/$codex_shared"
+done
+printf 'CODEX_HOME=%s\n' "$codex_plugin_home" >"$codex_plugin_home/claude-plugin.env"
