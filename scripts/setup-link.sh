@@ -37,8 +37,14 @@ fi
 git config --file "$HOME/.gitconfig" --replace-all \
   'includeIf.onbranch:agent/**.path' "$XDG_CONFIG_HOME/git/conf.d/agent.conf"
 
-# pnpm は既存ディレクトリを残して rc だけ管理する
+# pnpm 10 は rc、11 以降は config.yaml からストア設定を読む。
 ln -sfv "$REPO_DIR/config/pnpm/rc" "$XDG_CONFIG_HOME/pnpm/rc"
+# config.yaml には個別設定も書き込まれるので、初回だけ初期値を配置する。
+pnpm_config="$XDG_CONFIG_HOME/pnpm/config.yaml"
+if [ ! -e "$pnpm_config" ] && [ ! -L "$pnpm_config" ]; then
+  cp -nv "$REPO_DIR/config/pnpm/config.yaml" "$pnpm_config"
+fi
+
 # シンボリックリンクを貼ったファイルからXDG_CONFIG_HOME 以外に配置しているファイルにもシンボリックリンクを貼る
 ln -sfv "$XDG_CONFIG_HOME/zsh/.zshenv" "$HOME/.zshenv"
 
@@ -74,3 +80,14 @@ for codex_subdir in rules; do
   fi
   ln -sfn "$XDG_CONFIG_HOME/codex/$codex_subdir" "$target"
 done
+
+# codex-plugin-cc（Claude Code の Codex プラグイン）専用の CODEX_HOME。
+# プラグインの task スレッドを ~/.codex から分け、Codex デスクトップアプリのサイドメニューに出さない。
+# 認証と設定は ~/.codex を共有する（auth.json は Codex がリンク先を更新するので、ログインは1つのまま）。
+# Claude Code の PreToolUse hook（codex-plugin-home.mjs）が claude-plugin.env を companion に渡す。
+codex_plugin_home="$HOME/.codex-cc"
+mkdir -p "$codex_plugin_home"
+for codex_shared in auth.json config.toml AGENTS.md hooks.json rules skills; do
+  ln -sfn "$HOME/.codex/$codex_shared" "$codex_plugin_home/$codex_shared"
+done
+printf 'CODEX_HOME=%s\n' "$codex_plugin_home" >"$codex_plugin_home/claude-plugin.env"

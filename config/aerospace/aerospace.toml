@@ -323,7 +323,16 @@ run = 'move-node-to-workspace O'
 if.app-id = 'com.apple.reminders'
 run = 'move-node-to-workspace R'
 
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = 'move-node-to-workspace R'
+
 # -- Floating のみ（ワークスペース指定なし） --
+[[on-window-detected]]
+if.app-id = 'com.marunabe.pico'
+check-further-callbacks = true
+run = 'layout floating'
+
 [[on-window-detected]]
 if.app-id = 'com.1password.1password'
 check-further-callbacks = true
