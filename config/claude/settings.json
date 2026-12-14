@@ -329,5 +329,6 @@
       "Routine under 0maru/kakari worktree and branch conventions: work branches follow `agent/claude/xxx` naming with dedicated worktrees per CLAUDE.md global instructions; detached HEAD is acceptable only for investigation/review, not edits"
     ]
   },
-  "editMode": "vim"
+  "editMode": "vim",
+  "advisorModel": "fable"
 }
