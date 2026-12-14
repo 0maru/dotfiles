@@ -256,7 +256,8 @@
       "swift build*",
       "swift test*",
       "xcodebuild *",
-      "codex *"
+      "codex *",
+      "node *codex-companion.mjs*"
     ]
   },
   "alwaysThinkingEnabled": true,
