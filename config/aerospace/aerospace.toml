@@ -228,7 +228,7 @@ alt-shift-p = 'move-node-to-workspace P'
 alt-shift-q = 'move-node-to-workspace Q'
 alt-shift-r = 'move-node-to-workspace R'
 alt-shift-s = 'move-node-to-workspace S'
-# T は WezTerm 専用にするため、手動移動は無効化する。
+# T は WezTerm / Rex 専用にするため、手動移動は無効化する。
 # alt-shift-t = 'move-node-to-workspace T'
 alt-shift-u = 'move-node-to-workspace U'
 alt-shift-v = 'move-node-to-workspace V'
@@ -282,6 +282,10 @@ run = 'move-node-to-workspace E'
 if.app-id = 'com.github.wez.wezterm'
 run = ['move-node-to-workspace T']
 
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = ['move-node-to-workspace T']
+
 # -- データベース → サブモニター --
 [[on-window-detected]]
 if.app-id = 'com.jetbrains.datagrip'
@@ -323,10 +327,6 @@ run = 'move-node-to-workspace O'
 if.app-id = 'com.apple.reminders'
 run = 'move-node-to-workspace R'
 
-[[on-window-detected]]
-if.app-id = 'com.superlogical.rex'
-run = 'move-node-to-workspace R'
-
 # -- Floating のみ（ワークスペース指定なし） --
 [[on-window-detected]]
 if.app-id = 'com.marunabe.pico'
@@ -366,5 +366,5 @@ run = ['move-node-to-workspace B', 'layout floating']
 
 [[on-window-detected]]
 if.workspace = 'T'
-if.app-name-regex-substring = '^(?!WezTerm$).+'
+if.app-name-regex-substring = '^(?!(WezTerm|Rex)$).+'
 run = 'move-node-to-workspace C'
