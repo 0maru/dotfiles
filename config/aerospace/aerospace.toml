@@ -339,7 +339,7 @@ check-further-callbacks = true
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = '^DeviceHub$'
+if.app-id = 'com.apple.dt.Devices'
 check-further-callbacks = true
 run = 'layout floating'
 
