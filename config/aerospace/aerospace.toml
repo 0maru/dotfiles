@@ -339,6 +339,11 @@ check-further-callbacks = true
 run = 'layout floating'
 
 [[on-window-detected]]
+if.app-name-regex-substring = '^DeviceHub$'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
 run = ['move-node-to-workspace X']
 
