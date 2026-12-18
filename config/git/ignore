@@ -16,3 +16,6 @@ plans/
 .serena/
 
 **/.claude/.cc-writes/
+
+# mise
+mise.local.toml
