@@ -19,3 +19,9 @@ plans/
 
 # mise
 mise.local.toml
+.mise.local.toml
+mise.*.local.toml
+.mise.*.local.toml
+**/mise/config.local.toml
+**/.mise/config.local.toml
+**/.config/mise/config.local.toml
