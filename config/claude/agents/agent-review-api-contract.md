@@ -17,11 +17,12 @@ API の互換性と契約違反を拾う。
 - request/response schema、status code、error format
 - validation、pagination、sorting/filtering
 - API client/server の型・挙動のズレ
-- backward compatibility、breaking change の明示
+- 同じ変更では直せない相手（外部の利用者、別リポジトリのサービス、配布済みアプリ）がいる API の backward compatibility、breaking change の明示
 - retry/idempotency が必要な操作
 
 ## 見ないもの
 - API に影響しない内部実装
+- 未リリースの API や、利用側を同じ変更で直した API の互換性
 
 ## ルール
 - コードを変更しない。
