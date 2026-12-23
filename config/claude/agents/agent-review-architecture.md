@@ -15,12 +15,13 @@ color: purple
 
 ## 見るもの
 - module boundary、dependency direction、layer violation
-- public API の互換性
+- リポジトリ外から使われるリリース済み public API の互換性
 - shared/core への責務混入
 - abstraction の過不足
 - cross-cutting concern の置き場所
 
 ## 見ないもの
+- 未リリースのコードや、呼び出し元を同じ変更で直した内部コードの互換性
 - 小さな局所実装
 - 既存設計への好みだけの反論
 

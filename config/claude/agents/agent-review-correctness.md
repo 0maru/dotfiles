@@ -18,9 +18,10 @@ color: orange
 - async/race condition、二重送信、キャンセル漏れ
 - error handling、失敗時の状態復旧
 - 条件分岐漏れ、仕様と実装の不整合
-- backward compatibility の破壊
+- 同じ変更では直せない相手（公開 API、本番データ、別リポジトリのサービス、配布済みアプリ）に対する backward compatibility の破壊
 
 ## 見ないもの
+- 未リリースのコードや、呼び出し元を同じ変更で直した内部コードの互換性
 - 型だけの改善
 - 好みのリファクタ
 
