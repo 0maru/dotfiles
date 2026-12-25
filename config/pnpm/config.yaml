@@ -1,2 +1,2 @@
-storeDir: ~/.local/share/pnpm/store
+storeDir: ${HOME}/.local/share/pnpm/store
 enableGlobalVirtualStore: true

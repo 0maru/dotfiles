@@ -37,12 +37,22 @@ fi
 git config --file "$HOME/.gitconfig" --replace-all \
   'includeIf.onbranch:agent/**.path' "$XDG_CONFIG_HOME/git/conf.d/agent.conf"
 
-# pnpm 10 は rc、11 以降は config.yaml からストア設定を読む。
+# pnpm 10 以前は rc、11 以降は config.yaml からストア設定を読む。
+# ストアのパスは ${HOME} で書く。~ だと版によって展開されず、別の場所にストアができる。
 ln -sfv "$REPO_DIR/config/pnpm/rc" "$XDG_CONFIG_HOME/pnpm/rc"
 # config.yaml には個別設定も書き込まれるので、初回だけ初期値を配置する。
 pnpm_config="$XDG_CONFIG_HOME/pnpm/config.yaml"
 if [ ! -e "$pnpm_config" ] && [ ! -L "$pnpm_config" ]; then
   cp -nv "$REPO_DIR/config/pnpm/config.yaml" "$pnpm_config"
+fi
+# XDG_CONFIG_HOME を引き継がない GUI アプリから起動した pnpm は ~/Library/Preferences/pnpm を読む。
+if [ "$(uname -s)" = Darwin ]; then
+  pnpm_preferences="$HOME/Library/Preferences/pnpm"
+  if [ -d "$pnpm_preferences" ] && [ ! -L "$pnpm_preferences" ]; then
+    echo "ERROR: ディレクトリがすでに存在します: $pnpm_preferences" >&2
+    exit 1
+  fi
+  ln -sfnv "$XDG_CONFIG_HOME/pnpm" "$pnpm_preferences"
 fi
 
 # シンボリックリンクを貼ったファイルからXDG_CONFIG_HOME 以外に配置しているファイルにもシンボリックリンクを貼る
